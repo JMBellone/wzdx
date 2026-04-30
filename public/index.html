@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WZDx Feed Monitor</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div id="app">
+
+  <!-- ── Navbar ─────────────────────────────────────────── -->
+  <nav id="navbar">
+    <div class="nav-brand">
+      <span class="brand-icon" aria-hidden="true">⚠</span>
+      <div class="brand-text">
+        <span class="brand-title">WZDx Feed Monitor</span>
+        <span class="brand-sub">Work Zone Data Exchange · Live Quality Dashboard</span>
+      </div>
+    </div>
+    <div class="nav-right">
+      <div id="check-progress" class="check-progress" hidden>
+        <span id="progress-label">Checking feeds…</span>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+        <span id="progress-count">0/0</span>
+      </div>
+      <div class="nav-chips" id="nav-chips">
+        <div class="chip chip-total"  id="chip-total" ><span>—</span> Total</div>
+        <div class="chip chip-active" id="chip-active"><span>—</span> Active</div>
+        <div class="chip chip-key"    id="chip-key"  ><span>—</span> Key Req</div>
+        <div class="chip chip-score"  id="chip-score">Avg: <span>—</span></div>
+      </div>
+      <button id="refresh-btn" class="btn-refresh" title="Re-check all feeds">↻ Refresh</button>
+      <span id="last-refresh" class="last-refresh"></span>
+    </div>
+  </nav>
+
+  <!-- ── Body ───────────────────────────────────────────── -->
+  <div id="body">
+
+    <!-- Sidebar -->
+    <aside id="sidebar">
+      <div id="filter-row">
+        <select id="filter-state"   class="flt"><option value="">All States</option></select>
+        <select id="filter-status"  class="flt">
+          <option value="">All Status</option>
+          <option value="ok">✓ Accessible</option>
+          <option value="key">🔑 Key Req'd</option>
+          <option value="error">✕ Error / Inactive</option>
+        </select>
+        <select id="filter-version" class="flt">
+          <option value="">All Versions</option>
+          <option value="4.2">v4.2</option>
+          <option value="4.1">v4.1</option>
+          <option value="4.0">v4.0</option>
+          <option value="3">v3.x</option>
+          <option value="cwz">CWZ 1.0</option>
+        </select>
+      </div>
+      <div id="feed-list"></div>
+    </aside>
+
+    <!-- Map -->
+    <div id="map"></div>
+
+    <!-- Detail panel -->
+    <aside id="detail-panel" class="panel-hidden">
+      <button id="panel-close" aria-label="Close">×</button>
+      <div id="panel-body"></div>
+    </aside>
+
+  </div><!-- /body -->
+
+</div><!-- /app -->
+
+<!-- Legend stack (bottom-left of map, above sidebar) -->
+<div id="legend-stack">
+  <div id="corridor-legend" hidden>
+    <div class="legend-title">Vehicle Impact</div>
+    <div class="legend-row"><span class="ldot" style="background:#ef4444"></span>All Lanes Closed</div>
+    <div class="legend-row"><span class="ldot" style="background:#f97316"></span>Some Lanes Closed</div>
+    <div class="legend-row"><span class="ldot" style="background:#eab308"></span>Shift / Alt. One-Way</div>
+    <div class="legend-row"><span class="ldot" style="background:#22c55e"></span>All Lanes Open</div>
+    <div class="legend-row"><span class="ldot" style="background:#64748b"></span>Unknown Impact</div>
+  </div>
+  <div id="legend">
+    <div class="legend-title">Quality Score</div>
+    <div class="legend-row"><span class="ldot" style="background:#22c55e"></span>≥ 80 Excellent</div>
+    <div class="legend-row"><span class="ldot" style="background:#eab308"></span>60–79 Good</div>
+    <div class="legend-row"><span class="ldot" style="background:#f97316"></span>40–59 Fair</div>
+    <div class="legend-row"><span class="ldot" style="background:#ef4444"></span>&lt; 40 Poor / Error</div>
+    <div class="legend-row"><span class="ldot" style="background:#6366f1"></span>API Key Required</div>
+    <div class="legend-row"><span class="ldot" style="background:#475569"></span>Inactive</div>
+    <div class="legend-row"><span class="ldot" style="background:#94a3b8;animation:pulse 1.5s infinite"></span>Checking…</div>
+  </div>
+  <div id="state-legend">
+    <div class="legend-title">State DOT Coverage</div>
+    <div class="legend-row"><span class="lsq" style="background:#22c55e;opacity:0.7"></span>Active Feed</div>
+    <div class="legend-row"><span class="lsq" style="background:#6366f1;opacity:0.7"></span>Key Required</div>
+    <div class="legend-row"><span class="lsq" style="background:#475569;opacity:0.7"></span>Inactive / Error</div>
+    <div class="legend-row"><span class="lsq" style="background:transparent;border:1px solid #334155"></span>No State Feed</div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
